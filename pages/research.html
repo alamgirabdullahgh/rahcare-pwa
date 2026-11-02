@@ -617,7 +617,7 @@ init();
 })();
 </script>
 <script type="module">
-import{db,requireAuth}from"https://raqialamgirabdullah-rgb.github.io/rahcare-pwa/common.js?v=35";
+import{db,requireAuth}from"https://raqialamgirabdullah-rgb.github.io/rahcare-pwa/common.js?v=36";
 import{doc,getDoc,updateDoc}from"https://www.gstatic.com/firebasejs/12.15.0/firebase-firestore.js";
 /* শুধু ম্যানেজমেন্ট ইউজার (users/{uid} আছে) দেখতে পারবেন; এটি পেছনে চলে, সার্চ পেজ খোলার সাথে সাথেই কাজ করে */
 requireAuth(async u=>{let ok=!1;try{ok=(await getDoc(doc(db,"users",u.uid))).exists()}catch(e){}try{localStorage.setItem("rcMgmtUser",ok?"1":"0")}catch(e){}if(!ok)return void location.replace("https://rahcare.blogspot.com/p/dashboard.html");window.__rsCloud={get:async()=>{const d=await getDoc(doc(db,"users",u.uid));return d.exists()?(d.data().researchTopics||null):null},set:v=>updateDoc(doc(db,"users",u.uid),{researchTopics:v})};document.getElementById("rsBox").style.visibility="visible"});
