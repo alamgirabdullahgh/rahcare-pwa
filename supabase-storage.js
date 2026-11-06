@@ -1,6 +1,6 @@
 /* RahCare - Supabase Storage (প্রাইভেট ডকুমেন্ট আপলোড)
    ব্যবহার (অন্য পেজের module স্ক্রিপ্টে):
-     import { uploadPrivateDocument } from "https://raqialamgirabdullah-rgb.github.io/rahcare-pwa/supabase-storage.js";
+     import { uploadPrivateDocument } from "https://alamgirabdullahgh.github.io/rahcare-pwa/supabase-storage.js";
      const path = await uploadPrivateDocument(file, user.uid);
    ক্লাসিক (non-module) স্ক্রিপ্ট থেকেও window.uploadPrivateDocument দিয়ে চলবে। */
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";

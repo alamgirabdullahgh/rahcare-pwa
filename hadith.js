@@ -3,7 +3,7 @@
    কুরআনের কোডে হাত না দিয়ে ওপরে একটি মোড-বোতাম বসায়; হাদিস মোডে সার্চ/এন্টার/মুছুন এখান থেকেই চলে। */
 (function () {
   "use strict";
-  var BASE = "https://raqialamgirabdullah-rgb.github.io/rahcare-pwa/";
+  var BASE = "https://alamgirabdullahgh.github.io/rahcare-pwa/";
   var DV = "1";
   var D = BASE + "hadith-chunks/";
   var PAGE = 10;

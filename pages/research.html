@@ -1,4 +1,4 @@
-<link href="https://raqialamgirabdullah-rgb.github.io/rahcare-pwa/common.css?v=41" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;700&display=swap" rel="stylesheet"><script>addEventListener("pageshow",e=>e.persisted&&location.reload())</script><style>
+<link href="https://alamgirabdullahgh.github.io/rahcare-pwa/common.css?v=41" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;700&display=swap" rel="stylesheet"><script>addEventListener("pageshow",e=>e.persisted&&location.reload())</script><style>
 body{background:var(--bg);margin:0;padding:10px 10px 96px;font-family:var(--font-main)}
 .rs-box{background:var(--card-bg);border-radius:8px;max-width:640px;margin:auto;padding:16px;box-shadow:var(--shadow-card)}
 .rs-title{color:var(--primary);border-bottom:2px solid var(--border-light);margin:0 0 6px;padding-bottom:10px}
@@ -102,7 +102,7 @@ body{background:var(--bg);margin:0;padding:10px 10px 96px;font-family:var(--font
 .rs-tp{display:block;width:100%;margin:8px 0 0;padding:8px 12px;border:1px dashed var(--border-light);background:none;color:var(--primary);border-radius:12px;font:inherit;font-size:14px;cursor:pointer}.rs-tp:active,.rs-tp:hover{background:var(--card-bg)}</style><div class="rs-box" id="rsBox" style="visibility:hidden"><h3 class="rs-title">🔬 Research</h3><div class="rs-bar"><button class="rs-ib" id="rsKb" type="button" title="আরবি কীবোর্ড">⌨</button><input id="rsQ" type="text" dir="auto" enterkeyhint="search" style="text-align:center" placeholder="সার্চ করুন" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button class="rs-ib" id="rsX" type="button" title="মুছুন">✕</button><button class="rs-ib" id="rsGo" type="button" title="সার্চ">🔍</button></div><button class="rs-tp" id="rsTp" type="button">📚 বিষয়ভিত্তিক আয়াত</button><div class="rs-pad" id="rsPad"></div><div class="rs-info" id="rsInfo"></div><div id="rsOut"></div></div>
 <script>
 (()=>{"use strict";
-const BASE="https://raqialamgirabdullah-rgb.github.io/rahcare-pwa/",DV="2",$=i=>document.getElementById(i);
+const BASE="https://alamgirabdullahgh.github.io/rahcare-pwa/",DV="2",$=i=>document.getElementById(i);
 const SN="الفاتحة,البقرة,آل عمران,النساء,المائدة,الأنعام,الأعراف,الأنفال,التوبة,يونس,هود,يوسف,الرعد,إبراهيم,الحجر,النحل,الإسراء,الكهف,مريم,طه,الأنبياء,الحج,المؤمنون,النور,الفرقان,الشعراء,النمل,القصص,العنكبوت,الروم,لقمان,السجدة,الأحزاب,سبأ,فاطر,يس,الصافات,ص,الزمر,غافر,فصلت,الشورى,الزخرف,الدخان,الجاثية,الأحقاف,محمد,الفتح,الحجرات,ق,الذاريات,الطور,النجم,القمر,الرحمن,الواقعة,الحديد,المجادلة,الحشر,الممتحنة,الصف,الجمعة,المنافقون,التغابن,الطلاق,التحريم,الملك,القلم,الحاقة,المعارج,نوح,الجن,المزمل,المدثر,القيامة,الإنسان,المرسلات,النبأ,النازعات,عبس,التكوير,الانفطار,المطففين,الانشقاق,البروج,الطارق,الأعلى,الغاشية,الفجر,البلد,الشمس,الليل,الضحى,الشرح,التين,العلق,القدر,البينة,الزلزلة,العاديات,القارعة,التكاثر,العصر,الهمزة,الفيل,قريش,الماعون,الكوثر,الكافرون,النصر,المسد,الإخلاص,الفلق,الناس".split(",");
 const MARKS=/[\u0610-\u061A\u064B-\u065F\u06D6-\u06ED\u0640]/g;
 const nz=(s,dag)=>String(s||"").replace(/\u0670/g,dag?"ا":"").replace(MARKS,"").replace(/[أإآٱ]/g,"ا").replace(/ؤ/g,"و").replace(/ئ/g,"ي").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/[^\u0621-\u064A]/g,"");
@@ -617,9 +617,9 @@ init();
 })();
 </script>
 <script type="module">
-import{db,requireAuth}from"https://raqialamgirabdullah-rgb.github.io/rahcare-pwa/common.js?v=36";
+import{db,requireAuth}from"https://alamgirabdullahgh.github.io/rahcare-pwa/common.js?v=36";
 import{doc,getDoc,updateDoc}from"https://www.gstatic.com/firebasejs/12.15.0/firebase-firestore.js";
 /* শুধু ম্যানেজমেন্ট ইউজার (users/{uid} আছে) দেখতে পারবেন; এটি পেছনে চলে, সার্চ পেজ খোলার সাথে সাথেই কাজ করে */
 requireAuth(async u=>{let ok=!1;try{ok=(await getDoc(doc(db,"users",u.uid))).exists()}catch(e){}try{localStorage.setItem("rcMgmtUser",ok?"1":"0")}catch(e){}if(!ok)return void location.replace("https://rahcare.blogspot.com/p/dashboard.html");window.__rsCloud={get:async()=>{const d=await getDoc(doc(db,"users",u.uid));return d.exists()?(d.data().researchTopics||null):null},set:v=>updateDoc(doc(db,"users",u.uid),{researchTopics:v})};document.getElementById("rsBox").style.visibility="visible"});
 </script>
-<script>(function(){var s=document.createElement("script");s.src="https://raqialamgirabdullah-rgb.github.io/rahcare-pwa/hadith.js?v=1";document.body.appendChild(s)})()</script>
+<script>(function(){var s=document.createElement("script");s.src="https://alamgirabdullahgh.github.io/rahcare-pwa/hadith.js?v=1";document.body.appendChild(s)})()</script>

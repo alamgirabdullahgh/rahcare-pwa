@@ -1,4 +1,4 @@
-<link rel="stylesheet" href="https://raqialamgirabdullah-rgb.github.io/rahcare-pwa/common.css?v=41" /><style>
+<link rel="stylesheet" href="https://alamgirabdullahgh.github.io/rahcare-pwa/common.css?v=41" /><style>
   body:not(.lb-on) #itemsContainer .edit-ic {
     display: inline-block !important;
   }
@@ -258,7 +258,7 @@
 <div id="invT"></div>
 <img id="pImg" />
 <script type="module">
-  import { applyLayout as AP } from "https://raqialamgirabdullah-rgb.github.io/rahcare-pwa/template-editor.js?v=8";
+  import { applyLayout as AP } from "https://alamgirabdullahgh.github.io/rahcare-pwa/template-editor.js?v=8";
   import {
     db as e,
     whatsappLink as t,
@@ -276,8 +276,8 @@
     setExtras as SX,
     createLabels as CLB,
     toISODate as TD,
-  } from "https://raqialamgirabdullah-rgb.github.io/rahcare-pwa/common.js?v=36";
-  import { initPaymentDropdown as PM } from "https://raqialamgirabdullah-rgb.github.io/rahcare-pwa/payment-method.js";
+  } from "https://alamgirabdullahgh.github.io/rahcare-pwa/common.js?v=36";
+  import { initPaymentDropdown as PM } from "https://alamgirabdullahgh.github.io/rahcare-pwa/payment-method.js";
   import {
     collection as l,
     query as d,
@@ -326,7 +326,7 @@
   let E = P.slice();
   const I = (async () => {
       try {
-        const e = await fetch("https://raqialamgirabdullah-rgb.github.io/rahcare-pwa/invoice-template.json").then((e) =>
+        const e = await fetch("https://alamgirabdullahgh.github.io/rahcare-pwa/invoice-template.json").then((e) =>
           e.json(),
         );
         v("invT").innerHTML = e.invoiceTemplate;
@@ -334,7 +334,7 @@
         console.error("Template fetch err:", e);
       }
     })(),
-    k = fetch("https://raqialamgirabdullah-rgb.github.io/rahcare-pwa/hadid-invoice-fields.json").then((e) => e.json());
+    k = fetch("https://alamgirabdullahgh.github.io/rahcare-pwa/hadid-invoice-fields.json").then((e) => e.json());
   const WM = async () => {
     AP("invoice", v("invT"), T);
     await AL(v("invT"), T, ["invWM", "invLogo"]);
