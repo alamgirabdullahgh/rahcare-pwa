@@ -1,0 +1,51 @@
+name: List Blogger blogs
+
+# শুধু পড়ে: Blogger অ্যাকাউন্টের ব্লগগুলোর আইডি, নাম, ঠিকানা ফাইলে রাখে। কিছু বদলায় না, কোনো সিক্রেট ছাপে না বা সেভ করে না।
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    steps:
+      - name: List blogs
+        env:
+          CID: ${{ secrets.BLOGGER_CLIENT_ID }}
+          CSEC: ${{ secrets.BLOGGER_CLIENT_SECRET }}
+          RT: ${{ secrets.BLOGGER_REFRESH_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import os, json, urllib.request, urllib.parse, urllib.error, traceback
+          out = {"blogs": []}
+          def call(url, data=None, headers=None):
+              req = urllib.request.Request(url, data=data, headers=headers or {})
+              try:
+                  with urllib.request.urlopen(req, timeout=60) as r: return r.status, json.loads(r.read())
+              except urllib.error.HTTPError as e:
+                  raw = e.read()
+                  try: return e.code, json.loads(raw)
+                  except Exception: return e.code, {"raw": raw[:200].decode("utf-8","ignore")}
+          try:
+              out["has_RT"] = bool(os.environ.get("RT"))
+              st, j = call("https://oauth2.googleapis.com/token", urllib.parse.urlencode({"client_id": os.environ["CID"], "client_secret": os.environ["CSEC"], "refresh_token": os.environ["RT"], "grant_type": "refresh_token"}).encode())
+              out["token_http"] = st; out["token_error"] = str(j.get("error","")) + " " + str(j.get("error_description","")); out["scope"] = j.get("scope","")
+              if st == 200:
+                  st, b = call("https://www.googleapis.com/blogger/v3/users/self/blogs", headers={"Authorization": "Bearer " + j["access_token"]})
+                  out["blogs_http"] = st
+                  if st != 200: out["blogs_error"] = json.dumps(b)[:400]
+                  for x in b.get("items", []): out["blogs"].append({"id": x.get("id"), "name": x.get("name"), "url": x.get("url"), "pages": x.get("pages",{}).get("totalItems"), "posts": x.get("posts",{}).get("totalItems")})
+          except Exception:
+              out["exception"] = traceback.format_exc()[-600:]
+          json.dump(out, open("blogs.json","w"), ensure_ascii=False, indent=1)
+          PY
+      - name: Save result to branch
+        run: |
+          mkdir out && cp blogs.json out/ && cd out
+          git init -q -b blogs-result
+          git config user.name github-actions; git config user.email github-actions@users.noreply.github.com
+          git add blogs.json; git commit -q -m "blogs list"
+          git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git push -f origin blogs-result
